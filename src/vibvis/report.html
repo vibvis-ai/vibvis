@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; media-src data:">
+<title>Vibvis · $name</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f5;color:#142b32;font:15px/1.55 system-ui,sans-serif}
+main,header>div{max-width:1160px;margin:auto;padding:28px}header{background:#102e35;color:white}
+.row,.controls,nav{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.row{justify-content:space-between}
+strong{font-size:23px;letter-spacing:-1px}strong:before{content:"◩";color:#6adfbc;margin-right:9px}
+small{font:600 13px monospace;letter-spacing:.08em;color:#178268}header small{color:#90e6cc}
+h1{font-size:clamp(26px,4vw,42px);letter-spacing:-.04em;margin:30px 0 6px;line-height:1.15}
+h2{margin:0;font-size:21px}h1,h2,figcaption,p{overflow-wrap:anywhere}p{color:#536872;margin:8px 0}
+header p{color:#c6dbdf}section{background:white;border:1px solid #d9e2e0;border-radius:16px;padding:24px;margin-bottom:22px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr))}.videos{grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))}
+figure{margin:0}figcaption{font-weight:600;font-size:13px;margin-bottom:8px}video,img{width:100%;display:block;background:#0f242a;border-radius:7px}
+.controls,nav{margin:18px 0 10px}nav:empty{display:none}input{flex:1;accent-color:#148269}
+button{padding:8px 14px;border:1px solid #ccd9d7;border-radius:8px;color:#26444b;background:white;font-weight:600;cursor:pointer}
+button:hover{border-color:#08775f}button[aria-pressed=true],#toggle{background:#126e5a;color:white;border-color:#126e5a}
+.notes,.ok,.warn{font-size:13px}.ok,.warn{border-radius:24px;padding:5px 12px;background:#def7ef;color:#08614b}
+.warn{background:#fff0d9;color:#894f00}.scroll{overflow:auto;margin:22px 0}
+table{width:100%;text-align:right;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:10px 15px;border-bottom:1px solid #e4eae9;white-space:nowrap}th:first-child{text-align:left}
+thead{background:#eef4f3;color:#416064;font-size:13px}tbody th{font-weight:500}
+[hidden]{display:none!important}footer{font-size:13px}output{font-variant-numeric:tabular-nums}
+@media(max-width:700px){main,header>div,section{padding:16px}.grid{grid-template-columns:1fr}th,td{padding:8px;font-size:13px}}
+</style></head><body>
+<header><div><div class="row"><strong>Vibvis</strong><small>VIDEO COMPARISON / $version</small></div>
+<h1>$name</h1><p>Reference · $spec</p><p>Region mask · $mask</p></div></header>
+<main>$videos$results
+<footer><p>↑ Higher similarity or fidelity · ↓ Lower error · ∞ Exact pixel match · — No valid samples</p>
+<p>Differences include intended edits. A close match alone cannot confirm a successful edit. Frame previews use coded orientation. Reports contain local media.</p></footer>
+</main><script>
+for(const section of document.querySelectorAll('section')){
+ const tabs=section.querySelectorAll('[data-idx]'), frames=section.querySelectorAll('.sample');
+ for(const tab of tabs)tab.onclick=()=>{
+  tabs.forEach(t=>t.setAttribute('aria-pressed',String(t===tab)));
+  frames.forEach((frame,i)=>frame.hidden=i!==Number(tab.dataset.idx));
+ };
+}
+const videos=Array.from(document.querySelectorAll('video'));
+if(videos.length){
+ const master=videos[0],button=document.querySelector('#toggle'),slider=document.querySelector('#time');
+ const pause=()=>{videos.forEach(v=>v.pause());button.textContent='▶ Play'};
+ const seek=t=>videos.forEach(v=>v.currentTime=Math.min(t,v.duration||t));
+ const update=()=>{slider.max=master.duration||1;slider.value=master.currentTime;document.querySelector('#clock').textContent=master.currentTime.toFixed(2)+' s'};
+ master.onloadedmetadata=update;
+ master.ontimeupdate=()=>{update();if(!master.paused) for(const v of videos.slice(1)){
+  if(!v.ended && Math.abs(master.currentTime-v.currentTime)>.1)v.currentTime=master.currentTime;
+ }};
+ master.onended=pause;
+ slider.oninput=()=>{pause();seek(+slider.value);update()};
+ button.onclick=async()=>{
+  if(!master.paused){pause();return}
+  seek(master.ended?0:master.currentTime);
+  try{await Promise.all(videos.filter(v=>!v.ended).map(v=>v.play()));button.textContent='Ⅱ Pause'}
+  catch{pause();document.querySelector('#status').textContent='Playback unavailable. Check browser codec support.'}
+ };
+}
+</script></body></html>

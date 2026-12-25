@@ -1,0 +1,49 @@
+# Vibvis
+
+[中文说明](README.zh-CN.md) · [Measurement protocol](docs/BENCHMARK.md) · [Contributing](CONTRIBUTING.md)
+
+Find out where a video edit changed pixels, whether it disturbed the background, and whether frames still line up. Compare one reference with multiple local MP4s. Each output gets its own timing checks, regional metrics and visual evidence. Runs offline on CPU.
+
+## Try a moving TEST overlay
+
+Install Python 3.11, uv 0.9.21 or newer, and FFmpeg 6+ with ffprobe and libx264 on PATH. Run from this source checkout. The first sync may download dependencies.
+
+~~~sh
+uv sync --locked
+uv run --offline vibvis dataset runs/sample --cases W05
+uv run --offline vibvis compare runs/sample/W05/reference.mp4 runs/sample/W05/input.mp4 --mask runs/sample/W05/alpha.npz --report runs/sample.html --include-video
+~~~
+
+Open **runs/sample.html** in a browser. The reference is clean and the second clip still has the artificial TEST overlay. Compare the target and background errors. Switch sample frames to follow the moving text. This is a synthetic control. No model or API key is involved. Choose fresh names on repeat runs.
+
+## Inspect your own edits
+
+~~~sh
+uv run --offline vibvis inspect original.mp4 edit.mp4
+uv run --offline vibvis compare original.mp4 edit-a.mp4 edit-b.mp4 --report runs/comparison.html
+uv run --offline vibvis compare clean.mp4 restored.mp4 --mask target.png --report runs/regions.html
+~~~
+
+| Question | Where to look |
+| --- | --- |
+| Did the output lose frames? | Check frame_delta, duration and timestamps. A net change of −2 cannot locate the missing frames. |
+| Did the editor alter the background? | Use a mask and compare the Background and Edge columns. |
+| Is a replacement accurate? | Inspect the new object against its target views. Differences inside an intentional replacement are expected. |
+| Why are the scores missing? | Check reason, differences and alignment in the JSON. A thin region may have no valid SSIM windows. |
+
+Commands write JSON to stdout. Redirect it to a fresh file for automation. Exit 0 means analysis finished, including detected mismatches. Exit 2 indicates a usage or processing error. Inspect skips pixel metrics. Compare measures the full frame by default. Use a grayscale PNG, a black/white MP4, or a generated alpha.npz for three regions. Always supply a trusted mask in the reference's coded orientation.
+
+Reports contain file names and preview images. **--include-video embeds the entire original files, including audio and metadata**, up to 50 MiB total. Review sharing rights before sending any report. Playback depends on browser codecs. Use only owned or authorized media. Keep evaluation references separate from editor inputs.
+
+## Synthetic cases
+
+~~~sh
+uv run --offline vibvis dataset runs/marks --cases W01 W02 W05 W10 --seed 42
+uv run --offline vibvis dataset runs/cartons --cases R01 R02 R03 R04 R05
+~~~
+
+Each new directory has a manifest with hashes, generation settings and media roles. W01–W10 pair a clean reference and marked input. R01–R05 generate a source, mask and product reference views for manual review. Use one family per command. The synthetic cases default to local evaluation only.
+
+[Architecture](docs/ARCHITECTURE.md) · [Roadmap](docs/TASKS.md) · [License](LICENSE) · [Third-party components](docs/DEPENDENCIES.md)
+
+Source code is licensed under Apache-2.0. Install from this repository or a locally built wheel. No public package registry is required at runtime.
