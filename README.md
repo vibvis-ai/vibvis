@@ -47,3 +47,13 @@ Each new directory has a manifest with hashes, generation settings and media rol
 [Architecture](docs/ARCHITECTURE.md) · [Roadmap](docs/TASKS.md) · [License](LICENSE) · [Third-party components](docs/DEPENDENCIES.md)
 
 Source code is licensed under Apache-2.0. Install from this repository or a locally built wheel. No public package registry is required at runtime.
+
+## Measure a known synthetic mark
+
+After generating the W05 example, run the experimental diagnostic with the clean reference first, the marked input second and one or more outputs last.
+
+~~~sh
+uv run --offline vibvis residue runs/sample/W05/reference.mp4 runs/sample/W05/input.mp4 runs/sample/W05/input.mp4 runs/sample/W05/reference.mp4 --mask runs/sample/W05/alpha.npz
+~~~
+
+The two controls retain the original mark and restore the clean frame respectively. Expect raw projections near 1 and 0 on measurable pixels. Check the alignment and reason fields before interpreting them. A relocated mark may disappear from the original mask. The command produces no removal percentage or overall score. [Protocol and limitations](docs/BENCHMARK.md#vibvis-projection-experimental-v1)

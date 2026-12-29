@@ -7,3 +7,7 @@ Keep the public package independent of provider accounts, paid submission infras
 ## 002 · Report integrity before similarity
 
 Use the native reference timeline. Allow 1 ms of timestamp and total duration rounding. A synthetic eight-frame fixture produced 666 and 667 ms in MP4 containers with identical presentation times. The tolerance allows content checks to detect the repeated first frame. A separate fixture changes a single presentation timestamp without changing the frame count. Confirmed misalignment withholds pixel scores.
+
+## 003 · Keep raw overlay projections separate
+
+An artificial mark may move outside its original mask. A low local signal alone cannot establish removal. Preserve the raw projection, fit error, original timing, outside changes and alignment status. Withhold the frame estimate when part of its support is unmeasurable. Do not turn this experiment into a score or change earlier reports.

@@ -48,3 +48,13 @@ uv run --offline vibvis compare clean.mp4 restored.mp4 --mask target.png --repor
 报告默认含文件名和抽样画面。启用 **--include-video** 会嵌入完整原文件、音轨和元数据，总计限 50 MiB。分享前自行核实授权。仅使用自有或已获授权的素材，不把干净参考片交给受测编辑工具。
 
 代码采用 [Apache-2.0](LICENSE)。[技术口径](docs/BENCHMARK.md) · [后续计划](docs/TASKS.md)
+
+## 已知 TEST 字样的局部残留测量（实验）
+
+先生成 W05，再依次传入干净参考、带字输入和待测输出。下面将原样返回和干净参考作为两个对照。
+
+~~~sh
+uv run --offline vibvis residue runs/sample/W05/reference.mp4 runs/sample/W05/input.mp4 runs/sample/W05/input.mp4 runs/sample/W05/reference.mp4 --mask runs/sample/W05/alpha.npz
+~~~
+
+在有效字形区域，原样返回的原始投影应接近 1，干净参考应接近 0。先核对对齐诊断和缺失原因。字样迁移后原位置也可能接近 0，需要另查全画面。该命令只输出实验数据，不给出去除率、通过结论或总分。[协议与限制](docs/BENCHMARK.md#vibvis-projection-experimental-v1)

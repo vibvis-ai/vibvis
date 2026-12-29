@@ -12,3 +12,7 @@ The CLI accepts local files. The analysis layer probes each stream, compares tim
 | report, cli | Portable HTML, CLI and structured JSON |
 
 Prefer short clips. Full-resolution SSIM requires several frame-sized arrays. Timelines and scalar frame metrics are kept in memory. NPZ masks load in memory, PNG and MP4 masks can be reused or streamed. The FFmpeg probe timeout is 60 seconds per command. Use trusted inputs. This tool does not isolate third-party decoders.
+
+## Experimental residue measurements
+
+The residue command reuses the local clip reader, mask iterators, presentation times and alignment diagnostics. It streams three clips on the original timeline and keeps numeric tile observations for JSON. Use short clips and tight masks to limit memory. The module runs separately from the regional quality metrics and report renderer.

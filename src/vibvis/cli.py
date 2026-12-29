@@ -38,12 +38,23 @@ def parser():
     sub.add_argument("directory", type=Path, help="New directory")
     sub.add_argument("--cases", nargs="+", default=["W01"], help="W01–W10 or R01–R05")
     sub.add_argument("--seed", type=int, default=42)
+    sub = commands.add_parser("residue", help="Experimental projection of a known TEST overlay")
+    sub.add_argument("reference", type=Path, help="Clean reference MP4")
+    sub.add_argument("marked", type=Path, help="Matching input with the TEST overlay")
+    sub.add_argument("outputs", type=Path, nargs="+", help="Output MP4 files")
+    sub.add_argument("--mask", type=Path, required=True, help="Known mark pixels: PNG, NPZ or MP4")
     return root
 
 
 def main(argv=None):
     args = parser().parse_args(argv)
     try:
+        if args.command == "residue":
+            from vibvis.residue import analyze_residue
+
+            result = analyze_residue(args.reference, args.marked, args.outputs, args.mask)
+            print(json.dumps(result, indent=2, allow_nan=False))
+            return 0
         if args.command == "dataset":
             build_dataset(args.directory, tuple(args.cases), args.seed)
             print(json.dumps({"manifest": str(args.directory / "manifest.json")}))

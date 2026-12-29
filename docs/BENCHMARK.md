@@ -24,3 +24,15 @@ Record the seed, manifest, environment and output hashes. Encoders may produce d
 ## Experimental product-rubric-v1
 
 Use vibvis.product.ProductReview for human ratings from 0 to 5. Weight appearance 25%, logo 15%, geometry 20%, physical contact 15%, temporal consistency 15% and preservation 10%. Declare logo applicability before review. Omit an inapplicable logo and normalize by remaining weight. Identity, functional action or applicable logo defects fail the rubric. Every applicable rating must be at least 4 for a provisional pass. Review delivery specs separately. These thresholds need human calibration.
+
+## vibvis-projection-experimental-v1
+
+This optional command measures the part of the output difference that follows a known synthetic overlay at the original location. It accepts a clean reference A, the paired marked input B, one or more outputs C and a matching mask. Use tight glyph masks, preferably the generated alpha NPZ. The mask rules and coded orientation match regions v1.
+
+- Compare specs and normalized presentation times of both B and C to A. A spec mismatch or positive temporal or spatial mismatch withholds frame measurements. Background checks exclude the mark and its outer ring. Inconclusive alignment sets `alignment_unverified`. The remaining raw values then serve only as diagnostics. Check the output reason even when individual frames have values.
+- On each original frame, split the coded image into 16 by 16 pixel tiles anchored at the top left. Use only positive mask pixels. With float64 BGR differences U = B − A and V = C − A, compute the raw tile projection p = dot(V,U) / dot(U,U). Preserve negative and above-one results. Zero energy yields null. Report the RMS of U and the RMS of the unexplained difference V − pU in channel levels.
+- Mark tiles with signal RMS below 8 as weak, and fit RMS above 18 as poor. Preserve raw diagnostics. Empty masks, weak tiles and poor fits withhold the frame estimate. When all tiles are usable, take the pixel-count-weighted mean of tile projections. Count each glyph pixel once. Frame indices start at zero and time is in seconds. There is no averaging over time.
+- Count pixels outside the mask where at least one absolute channel difference from A reaches 32. Compression, movement, blur and background edits can also trigger this indicator. A local zero can coexist with a relocated mark. Inspect the full frame independently. The diagnostic cannot separate a coincident redraw from a retained signal with the same color direction.
+- Tile size and diagnostic cutoffs are experimental. Never interpret projection as a probability, a fraction of successful frames or a calibrated removal score. Verify on separate scenes before using any automatic decisions. No change to existing inspect, compare or HTML results.
+
+Run `uv run --offline pytest -q tests/test_residue.py` to reproduce the controls for clean and marked endpoints, partial and out-of-range signals, weak or missing support, recoloring, relocation, single-frame flashes, blur, re-encoding, short outputs and equal-count time shifts.
