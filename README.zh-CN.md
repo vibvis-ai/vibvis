@@ -58,3 +58,7 @@ uv run --offline vibvis residue runs/sample/W05/reference.mp4 runs/sample/W05/in
 ~~~
 
 在有效字形区域，原样返回的原始投影应接近 1，干净参考应接近 0。先核对对齐诊断和缺失原因。字样迁移后原位置也可能接近 0，需要另查全画面。该命令只输出实验数据，不给出去除率、通过结论或总分。[协议与限制](docs/BENCHMARK.md#vibvis-projection-experimental-v1)
+
+## 验证已知字样的局部测量
+
+运行 `uv run --offline python -m vibvis.validation runs/controls`，目标目录需不存在。程序生成四个合成场景，分别测试两档压缩，以及有无字样迁移和重绘的配对版本。打开 `summary.json` 可查看每帧设定值、可测帧数、偏差与绝对误差。先看对齐状态，再解释局部数值。[实验设计](docs/BENCHMARK.md#projection-controls-v2)

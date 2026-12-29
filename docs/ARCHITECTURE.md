@@ -16,3 +16,7 @@ Prefer short clips. Full-resolution SSIM requires several frame-sized arrays. Ti
 ## Experimental residue measurements
 
 The residue command reuses the local clip reader, mask iterators, presentation times and alignment diagnostics. It streams three clips on the original timeline and keeps numeric tile observations for JSON. Use short clips and tight masks to limit memory. The module runs separately from the regional quality metrics and report renderer.
+
+## Synthetic validation
+
+The optional `vibvis.validation` entry point generates its own frames, labels and masks and calls the normal projection analyzer. Truth labels are used only for summarizing observations after measurement. Each run creates a new directory. Private measurements stay outside this toolkit.

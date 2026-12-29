@@ -36,3 +36,18 @@ This optional command measures the part of the output difference that follows a 
 - Tile size and diagnostic cutoffs are experimental. Never interpret projection as a probability, a fraction of successful frames or a calibrated removal score. Verify on separate scenes before using any automatic decisions. No change to existing inspect, compare or HTML results.
 
 Run `uv run --offline pytest -q tests/test_residue.py` to reproduce the controls for clean and marked endpoints, partial and out-of-range signals, weak or missing support, recoloring, relocation, single-frame flashes, blur, re-encoding, short outputs and equal-count time shifts.
+
+## projection-controls-v2
+
+Run `uv run --offline python -m vibvis.validation runs/controls`. The test uses four deterministic 384 × 216 backgrounds at 24 fps. A panning texture, moving circles, a stationary texture and a low-contrast moving pattern exercise different failure modes. The last scene deliberately adds just three channel levels at mark pixels. The known TEST glyph stays at the original position during the level sweep. Reference and marked streams use x264 CRF 16. For each scene, encode the same pre-compression frame sequence at CRF 16 and 30 in two variants.
+
+| Zero-based indices | Native | Stress |
+| --- | --- | --- |
+| 0–29 | Six observations at each of 0, 0.25, 0.5, 0.75 and 1 in rotating order | Same |
+| 30–35 | One fully marked frame at index 33, clean neighbors | Same |
+| 36–41 | Clean | Move the glyph down 96 pixels |
+| 42–47 | Clean | Recolor the glyph green at its original position |
+
+The variant pair shares its first 36 frames before encoding. Interframe compression may change decoded observations across the pair. Coefficients refer to the uncompressed clean-to-marked difference. Compare against the measured projection from decoded files to include compression error. Moved and recolored frames have no scalar target.
+
+Each scene stores the clips, mask and measurements.json including file hashes and alignment evidence. The summary records each observation and the original sequence index. Only indices 0–29 enter the error calculation. Bias is mean measured minus expected. MAE is mean absolute error, over available level observations only. Always report measured and total together. Missing all observations produces null errors. These are diagnostics even if an alignment issue makes the clip unusable for scoring. The generated fixtures are for local evaluation. Do not infer a removal rate or generalization from this small paired experiment.

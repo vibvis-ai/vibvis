@@ -57,3 +57,7 @@ uv run --offline vibvis residue runs/sample/W05/reference.mp4 runs/sample/W05/in
 ~~~
 
 The two controls retain the original mark and restore the clean frame respectively. Expect raw projections near 1 and 0 on measurable pixels. Check the alignment and reason fields before interpreting them. A relocated mark may disappear from the original mask. The command produces no removal percentage or overall score. [Protocol and limitations](docs/BENCHMARK.md#vibvis-projection-experimental-v1)
+
+## Stress-test overlay measurements
+
+Run `uv run --offline python -m vibvis.validation runs/controls` with a fresh directory. It generates four deterministic TEST scenes and compares two compression levels with and without spatial challenges. Read `summary.json` for per-frame truth, measured coverage, signed bias and absolute error. Check the alignment status before using any raw values. [Control design](docs/BENCHMARK.md#projection-controls-v2)
