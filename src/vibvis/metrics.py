@@ -7,8 +7,8 @@ import cv2
 import numpy as np
 from skimage.metrics import structural_similarity
 
-from vibvis.alignment import AlignmentCheck
-from vibvis.models import AlignmentVerdict, Metric, MetricAssessment, Run, ScoreOutcome
+from .alignment import AlignmentCheck
+from .models import AlignmentVerdict, Metric, MetricAssessment, Run, ScoreOutcome
 
 REGIONS = ("mask", "edge", "preserve")
 DEFINITIONS = {

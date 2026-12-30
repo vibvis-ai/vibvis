@@ -11,3 +11,7 @@ Use the native reference timeline. Allow 1 ms of timestamp and total duration ro
 ## 003 · Keep raw overlay projections separate
 
 An artificial mark may move outside its original mask. A low local signal alone cannot establish removal. Preserve the raw projection, fit error, original timing, outside changes and alignment status. Withhold the frame estimate when part of its support is unmeasurable. Do not turn this experiment into a score or change earlier reports.
+
+## 004 · Reusable offline measurements
+
+Keep media I/O, alignment and regional metrics usable without the CLI. Limit their local imports to the alignment and record interfaces. This lets integrators pin a reviewed revision while keeping policies and presentation independent. No change to measurement semantics. Review tracked paths and wheel contents together before distribution.

@@ -23,3 +23,4 @@ jobs:
       - run: uv run --offline --locked ruff format --check .
       - run: uv run --offline --locked pytest -q
       - run: uv build --wheel
+      - run: uv run --offline --locked python tools/check_distribution.py dist/*.whl

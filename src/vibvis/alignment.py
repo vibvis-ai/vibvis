@@ -5,7 +5,7 @@ from math import ceil
 import cv2
 import numpy as np
 
-from vibvis.models import AlignmentReport, AlignmentVerdict, AxisDiagnostic
+from .models import AlignmentReport, AlignmentVerdict, AxisDiagnostic
 
 SPATIAL_PROBE_SIDE = 640
 TEMPORAL_PROBE_SIDE = 192

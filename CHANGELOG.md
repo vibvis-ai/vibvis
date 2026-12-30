@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Document direct Python measurements, isolate core imports and verify distribution contents. No score or protocol changes.
+
 - Add a reproducible synthetic validation command with paired compression and spatial challenges. Existing projection and regional protocols are unchanged.
 
 - Add the offline residue command for experimental local projection of known artificial marks. Keep original frame times and report invalid evidence explicitly. Existing regional metrics stay unchanged.

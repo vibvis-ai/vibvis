@@ -62,3 +62,7 @@ uv run --offline vibvis residue runs/sample/W05/reference.mp4 runs/sample/W05/in
 ## 验证已知字样的局部测量
 
 运行 `uv run --offline python -m vibvis.validation runs/controls`，目标目录需不存在。程序生成四个合成场景，分别测试两档压缩，以及有无字样迁移和重绘的配对版本。打开 `summary.json` 可查看每帧设定值、可测帧数、偏差与绝对误差。先看对齐状态，再解释局部数值。[实验设计](docs/BENCHMARK.md#projection-controls-v2)
+
+## 在自己的 Python 项目里使用
+
+已解码的视频可直接调用 [三区测量接口](docs/ARCHITECTURE.md#python-measurements)。只需依次提供参考帧、输出帧和目标掩码。调用方需先检查时间戳与规格。结果包含各区指标、对齐证据和缺失原因，不能单凭这些指标判断任务是否成功。

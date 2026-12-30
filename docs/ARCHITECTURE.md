@@ -20,3 +20,23 @@ The residue command reuses the local clip reader, mask iterators, presentation t
 ## Synthetic validation
 
 The optional `vibvis.validation` entry point generates its own frames, labels and masks and calls the normal projection analyzer. Truth labels are used only for summarizing observations after measurement. Each run creates a new directory. Private measurements stay outside this toolkit.
+
+## Python measurements
+
+`video` reads local media, `alignment` checks content correspondence and `metrics` computes raw regional measurements. Their only local dependencies are the relative alignment and data model imports. Keep CLI, presentation, dataset generation and experimental projection outside this calculation. Use the installed package with its own models.
+
+```python
+import numpy as np
+from vibvis.metrics import score_frames
+from vibvis.models import Run
+
+reference = np.full((3, 48, 64, 3), 70, np.uint8)
+alpha = np.zeros(reference.shape[:3], np.uint8)
+alpha[:, 10:30, 15:40] = 255
+candidate = reference.copy()
+candidate[1, alpha[1] > 0] += 40
+result = score_frames(Run(run_id="example"), zip(reference, candidate), alpha)
+print(result.model_dump_json(indent=2))
+```
+
+Use 8-bit BGR frames of identical shape, in native presentation order. Alpha has shape (frames, height, width). For lazy masks use `score_stream(run, pairs, masks, shape)`. Shape is the expected mask shape for the entire clip. Preserve missing or extra frames with `itertools.zip_longest` when pairing streams of uncertain lengths. The array API cannot see container specs, timestamps or a frame discarded by the caller. Check `problem`, `reason`, alignment and each metric's availability before using values. See [the protocol](BENCHMARK.md#vibvis-regions-v1).

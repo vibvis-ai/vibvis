@@ -61,3 +61,7 @@ The two controls retain the original mark and restore the clean frame respective
 ## Stress-test overlay measurements
 
 Run `uv run --offline python -m vibvis.validation runs/controls` with a fresh directory. It generates four deterministic TEST scenes and compares two compression levels with and without spatial challenges. Read `summary.json` for per-frame truth, measured coverage, signed bias and absolute error. Check the alignment status before using any raw values. [Control design](docs/BENCHMARK.md#projection-controls-v2)
+
+## Use the measurements from Python
+
+See [the array API](docs/ARCHITECTURE.md#python-measurements) to score decoded frames without a CLI or HTML report. The caller supplies the reference, candidate and target mask. Check the clip timeline separately before comparing pixels.
