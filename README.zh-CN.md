@@ -1,8 +1,8 @@
-# Vibvis 视频编辑质量评测
+# Vibvis 视频编辑评测
 
-[English](README.md) · [快速上手](#快速上手) · [对比自己的视频](#对比自己的视频) · [Vibvis 实验室 ↗](https://vibvis.ai/lab/watermark-removal)
+[English](README.md) · [快速上手](#快速上手) · [视频对比](#对比自己的视频) · [官网实测 ↗](https://vibvis.ai/lab/watermark-removal)
 
-**改了画面的一小块，其他地方也变了吗？** 给 Vibvis 一条参考视频和一条或多条编辑结果，就能检查帧数、画面和时间是否对齐，分别查看目标区、边缘和背景的变化。全程在本机用 CPU 运行，输出交互式 HTML 报告和 JSON 数据。
+**改了画面的一小块，其他地方也变了吗？** 用一条参考片对比多份编辑结果，检查帧数和画面对齐情况，查看目标区、边缘和背景的变化。Vibvis 在本机生成交互式 HTML 报告和 JSON 数据。
 
 ![城市车流实测画面。上方是带字输入和 OpenCV 修复结果，下方放大了同一位置的干净原片、带字画面和修复画面。](docs/images/real-mini.webp)
 
