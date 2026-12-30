@@ -40,3 +40,7 @@ print(result.model_dump_json(indent=2))
 ```
 
 Use 8-bit BGR frames of identical shape, in native presentation order. Alpha has shape (frames, height, width). For lazy masks use `score_stream(run, pairs, masks, shape)`. Shape is the expected mask shape for the entire clip. Preserve missing or extra frames with `itertools.zip_longest` when pairing streams of uncertain lengths. The array API cannot see container specs, timestamps or a frame discarded by the caller. Check `problem`, `reason`, alignment and each metric's availability before using values. See [the protocol](BENCHMARK.md#vibvis-regions-v1).
+
+## Real Mini
+
+`mini` verifies a pinned media inventory. `showcase` runs a local mask-guided control on the marked frames and renders static assets in a fresh directory. Comparison reads the reference only after the editor input roles have been separated. The report uses an explicit ZIP member list. No browser request is needed for playback. The external website link is user-initiated.

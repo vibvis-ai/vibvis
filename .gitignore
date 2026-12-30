@@ -31,3 +31,5 @@ reports/
 cookies*
 storage_state*
 !src/vibvis/report.html
+
+!src/vibvis/showcase.html

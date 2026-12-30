@@ -51,3 +51,7 @@ Run `uv run --offline python -m vibvis.validation runs/controls`. The test uses 
 The variant pair shares its first 36 frames before encoding. Interframe compression may change decoded observations across the pair. Coefficients refer to the uncompressed clean-to-marked difference. Compare against the measured projection from decoded files to include compression error. Moved and recolored frames have no scalar target.
 
 Each scene stores the clips, mask and measurements.json including file hashes and alignment evidence. The summary records each observation and the original sequence index. Only indices 0–29 enter the error calculation. Bias is mean measured minus expected. MAE is mean absolute error, over available level observations only. Always report measured and total together. Missing all observations produces null errors. These are diagnostics even if an alignment issue makes the clip unusable for scoring. The generated fixtures are for local evaluation. Do not infer a removal rate or generalization from this small paired experiment.
+
+## mini-controls-v1
+
+See [Real Mini](MINI.md). Inputs and controls share the native presentation order. Three sampled frames illustrate local damage. They do not enter the regional protocol, estimate removal success or rank services.

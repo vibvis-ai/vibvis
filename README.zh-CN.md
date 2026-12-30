@@ -4,6 +4,19 @@
 
 对比一份参考视频和一份或多份编辑结果，检查缺帧、画面错位、目标区变化、边缘损伤和背景闪烁。所有分析都在本机完成。
 
+## Real Mini · 原版 vibvis.ai 字标
+
+在游戏草地、人物口播、商品操作、城市车流和林间道路中切换。观察固定、半透明和移动字标，查看修复前后的局部细节、同步视频和背景差异。[数据与报告说明](docs/MINI.md) · [Vibvis 模型库](https://vibvis.ai/)
+
+原版素材与交互报告是单独的本地候选包，不随源码分发。已有获授权数据集时，按下节准备环境，解压后执行以下命令。
+
+~~~sh
+uv run --offline --locked python -m vibvis.mini runs/Vibvis-Real-Mini-01
+uv run --offline --locked python -m vibvis.showcase runs/Vibvis-Real-Mini-01 runs/my-report
+~~~
+
+打开 `runs/my-report/index.html`。对照使用 OpenCV Telea 和已知掩码，仅用于演示。没有原版素材时，可以先运行下面的合成示例。
+
 ## 先跑一个例子
 
 准备 Python 3.11、uv 0.9.21 或更新版本，以及带 libx264 的 FFmpeg 6+。将 ffmpeg 和 ffprobe 放到 PATH。在项目目录运行，首次安装依赖可能需要联网。

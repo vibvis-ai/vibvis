@@ -4,6 +4,21 @@
 
 Find out where a video edit changed pixels, whether it disturbed the background, and whether frames still line up. Compare one reference with multiple local MP4s. Each output gets its own timing checks, regional metrics and visual evidence. Runs offline on CPU.
 
+## Real Mini · original vibvis.ai clips
+
+Explore gameplay, a talking head, product handling, traffic and a forest road. Compare the original artificial wordmark with a mask-guided OpenCV baseline. Switch scenes and timestamps, inspect the glyphs up close and select a background tile on a heatmap.
+
+[Dataset and report guide](docs/MINI.md) · [Vibvis](https://vibvis.ai/)
+
+The original media and standalone report are separate local release candidates. They are excluded from the code distribution. If you have the authorized dataset, unpack it and run the following after setup.
+
+~~~sh
+uv run --offline --locked python -m vibvis.mini runs/Vibvis-Real-Mini-01
+uv run --offline --locked python -m vibvis.showcase runs/Vibvis-Real-Mini-01 runs/my-report
+~~~
+
+Open `runs/my-report/index.html`. The report is in Chinese. Without the dataset, use the generated fixtures below.
+
 ## Try a moving TEST overlay
 
 Install Python 3.11, uv 0.9.21 or newer, and FFmpeg 6+ with ffprobe and libx264 on PATH. Run from this source checkout. The first sync may download dependencies.

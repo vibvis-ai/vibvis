@@ -9,3 +9,5 @@
 - [x] Add repeatable paired validation for four synthetic scenes, two compression levels, flash, relocation and recoloring, retaining evidence of unmeasurable observations.
 - [ ] Investigate area coverage and frame-local alignment separately on unseen scenes. Require separate human judgments before proposing any scoring rule.
 - [x] Document the Python measurement API, constrain core imports and check the wheel against a reviewed file list in CI.
+- [x] Verify a separate 15-case original wordmark candidate and generate a local interactive OpenCV comparison with offline playback.
+- [ ] Review distribution terms for the dataset and generated report before making download links public.

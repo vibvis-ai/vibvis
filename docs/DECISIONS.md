@@ -15,3 +15,7 @@ An artificial mark may move outside its original mask. A low local signal alone 
 ## 004 · Reusable offline measurements
 
 Keep media I/O, alignment and regional metrics usable without the CLI. Limit their local imports to the alignment and record interfaces. This lets integrators pin a reviewed revision while keeping policies and presentation independent. No change to measurement semantics. Review tracked paths and wheel contents together before distribution.
+
+## 005 · Separate media distribution
+
+Keep the original wordmark inputs byte-for-byte so sample IDs refer to the same material across evaluations. Match the manifest and every asset before processing. Package media separately from source. Include a traditional control with known masks in a dedicated example report. Three sampled instants cannot establish task success.

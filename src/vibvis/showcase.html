@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file: data:; media-src 'self' file:; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Vibvis · Real Mini 01 水印修复对照</title>
+<style>
+*{box-sizing:border-box}body{--ink:#132925;--mint:#067c61;color:var(--ink);background:#f4f6f3;margin:0;font:15px/1.55 system-ui,"Microsoft YaHei",sans-serif}a{color:inherit;text-decoration:none}
+main,header>div,footer{width:min(1180px,93%);margin:auto}header{background:#102f2a;color:white}header>div,.row,nav,.modes{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.row,header>div{justify-content:space-between}
+header>div{height:66px}strong{font-size:23px;letter-spacing:-1px}strong i{color:#71ecc0;font-style:normal}header a{font-size:14px;color:#8cf3ce}header span{border-left:1px solid #607671;margin-left:16px;padding-left:16px;font:13px monospace;letter-spacing:1px}
+h1{font-size:clamp(25px,3vw,38px);margin:0;line-height:1.25;letter-spacing:-1px}h2{font-size:19px;margin:0}p,small,footer{color:#536964}p{margin:7px 0}small{font-size:13px}.intro{margin:28px 0 19px}.kicker{font: bold 12px monospace;color:var(--mint);letter-spacing:1px;margin-bottom:8px}
+button,select{font:inherit;color:inherit;cursor:pointer;background:white;border:1px solid #ccd6d1;border-radius:8px;padding:8px 15px}button:hover,a:hover{color:#09a682}button[aria-pressed=true],.solid{color:white;background:var(--mint);border-color:var(--mint)}.solid:hover{color:#ccf4de}
+nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-bottom:23px}nav button{position:relative;isolation:isolate;overflow:hidden;text-align:left;display:flex;align-items:end;height:106px;border:0;background:#21302c;color:white;font-weight:600;text-shadow:0 1px 3px #001;padding:12px;border-radius:10px}
+nav button img,nav button:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}nav button:after{content:"";background:linear-gradient(transparent 20%,#061a19bd);z-index:-1}nav button[aria-pressed=true]{outline:3px solid #029774;outline-offset:2px}nav button:hover{color:white;filter:brightness(1.14)}
+article{border:1px solid #dbe1dd;border-radius:16px;padding:21px;background:white;margin:18px 0}section+section{border-top:1px solid #e1e9e4;margin-top:20px;padding-top:20px}
+.grid,.trio{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:14px}.trio{grid-template-columns:repeat(3,minmax(0,1fr))}.view{position:relative;overflow:hidden;border-radius:9px;background:#17322f;aspect-ratio:16/9}.view img,video,canvas{display:block;width:100%}.view b{position:absolute;left:10px;top:10px;background:#0a181cd6;color:white;border-radius:6px;font-size:13px;padding:5px 10px}
+.frame{border:2px solid #ffd665;position:absolute;box-shadow:0 0 0 1px #32290c66;pointer-events:none}.view img{height:100%}.view.pick{cursor:crosshair}canvas,video{border-radius:8px;background:#142826}figure{margin:0;min-width:0}figcaption{font-size:14px;font-weight:600;margin-bottom:7px}
+.seg{display:flex;flex-wrap:wrap;gap:4px;background:#edf2ef;padding:4px;border-radius:10px}.seg button{border:0;background:none;padding:6px 13px;font-size:14px;font-weight:500}.seg button[aria-pressed=true]{background:white;box-shadow:0 1px 4px #10352d24;color:#04624d;font-weight:700}
+.value{font-variant-numeric:tabular-nums;color:#01664c;font-weight:650}.score{background:#e8f7ef;color:#076249;padding:6px 11px;border-radius:8px;font-size:14px}
+footer{margin:20px auto 44px;font-size:13px}details{padding:14px 0}summary{font-weight:650;cursor:pointer}.scale{display:inline-block;width:90px;height:8px;background:linear-gradient(90deg,#000004,#751b6c,#ed6925,#fcffa4);border-radius:5px;margin:0 6px}
+dialog{border:0;padding:22px;width:min(1100px,96%);border-radius:16px;color:inherit}dialog::backdrop{background:#031412c9}input{flex:1;accent-color:var(--mint)}[hidden]{display:none!important}
+@media(max-width:760px){article{padding:13px}.grid,.trio{gap:9px}.intro{margin:21px 0 14px}nav{overflow:auto;grid-template-columns:repeat(5,128px);padding:6px;margin:0 -5px}nav button{height:84px;font-size:14px;padding:8px}header span{display:none}.grid,.trio{grid-template-columns:1fr}.seg button{padding:5px 9px}.modes{gap:6px}.modes button{font-size:13px;padding:7px 10px}.row{gap:9px}h2{font-size:17px}.trio canvas{max-height:160px;object-fit:contain}small{font-size:12px}}
+</style></head>
+<body><header><div><div><strong>vibvis<i>.ai</i></strong><span>REAL MINI / 01</span></div><a href="https://vibvis.ai/" target="_blank" rel="noopener noreferrer">访问 Vibvis 模型库 ↗</a></div></header>
+<main><div class="intro row"><div><div class="kicker">VIBVIS LAB　/　真实视频 · 传统算法对照</div>
+<h1>水印修复前后，画面变了多少？</h1>
+<p>5 个真实场景 · 15 个样例 · 720p / 24 fps · 每段 5 秒</p></div><button id="play" class="solid">▶　同步播放对照</button></div>
+<nav id="scenes" aria-label="切换场景"></nav>
+<article><section><div class="row"><div class="seg" id="kinds"></div><div class="seg" id="times"></div></div>
+<div class="grid"><div class="view"><img id="marked" alt="带字标的原始输入"><b>带字输入</b><div class="frame"></div></div>
+<div class="view"><img id="fixed" alt="传统算法修复后"><b>修复后 · OpenCV Telea</b><div class="frame"></div></div></div>
+<p><small id="meta"></small></p></section>
+<section><div class="row"><h2>水印区放大</h2><div id="mae" class="score"></div></div>
+<div class="trio"><figure><figcaption>干净参考</figcaption><canvas></canvas></figure><figure><figcaption>带字输入</figcaption><canvas></canvas></figure><figure><figcaption>修复后</figcaption><canvas></canvas></figure></div>
+<p><small>水印区误差取当前帧字标笔画内的平均颜色差（MAE），越低越接近干净参考。残字是否可读，请结合上图判断。</small></p></section></article>
+<article><div class="row"><h2>背景还原度</h2><div class="seg" id="modes"></div></div>
+<p>点击任意背景格查看局部细节，默认定位到差异最大的可选区域。<span id="bg" class="value"></span></p>
+<div class="grid"><div class="view pick" tabindex="0" aria-label="用方向键移动选区"><img id="ref" alt="参考片"><b>干净参考</b><div class="frame"></div></div>
+<div class="view pick" tabindex="0" aria-label="用方向键移动选区"><img id="heat" alt="背景差异"><b id="heatlabel">修复后 · 背景差异</b><div class="frame"></div></div></div>
+<div class="row"><small id="legend">差异小<span class="scale"></span>大　灰色为排除区域</small><small id="local" class="value"></small></div>
+<div class="grid"><figure><figcaption>参考局部</figcaption><canvas></canvas></figure><figure><figcaption id="patch">修复局部</figcaption><canvas></canvas></figure></div>
+</article>
+<details><summary>评测方法、使用范围与复现</summary>
+<p>输入为人工叠加的 vibvis.ai 字标。修复只使用带字片与逐帧掩码，掩码向外扩 1 像素，OpenCV Telea 半径 3 像素。参考片仅用于本地比较。未调用商业模型。</p>
+<p>每段在 0.5、2.5、4.5 秒按原时间取样。背景结构相似度（SSIM）越接近 1 越好，取 7 × 7 灰度窗口，排除笔画及其 8 像素边缘。热图显示 1 − SSIM，使用平方根色阶放大小差异，到 1 饱和。局部读数来自编码展示图之前的解码画面。压缩也会产生差异。</p>
+<p>三个时刻的读数只解释画面变化，不代表整段视频的去除率或工具排名。解压原版 Real Mini 数据集，用 python -m vibvis.showcase 数据集目录 新报告目录 复现。</p></details>
+</main><footer>Vibvis Real Mini v1　·　本地候选版　·　素材许可与代码许可分开管理　·　<a href="observations.json" download>下载抽帧读数 ↓</a></footer>
+<dialog id="player"><div class="row"><h2>同步播放 · 原时间</h2><button id="close">关闭 ×</button></div>
+<div class="grid"><figure><figcaption>带字输入</figcaption><video muted playsinline></video></figure><figure><figcaption>修复后 · Telea</figcaption><video muted playsinline></video></figure></div>
+<div class="row" style="margin-top:16px"><button id="toggle">暂停</button><input id="seek" type="range" min="0" max="4.999" step="0.001" value="0" aria-label="定位两段视频"><output id="clock">0.00 s</output></div><p id="note"></p></dialog>
+<script>
+const data=__CASES__;
+const $=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAll(s));
+const scenes=['游戏草地','人物口播','商品操作','城市车流','林间道路'], kinds=['W01','W02','W05'];
+let scene=2,kind=2,time=1,mode=0,tile=0,seq=0,record;
+const key=()=>'S0'+(scene+1)+'-'+kinds[kind];
+function control(id,labels,chosen,handler){
+ labels.forEach((s,i)=>{let b=document.createElement('button');b.setAttribute('aria-pressed',i===chosen);b.textContent=s;
+ if(id==='scenes'){let pic=new Image;pic.alt='';pic.src='assets/S0'+(i+1)+'-60.webp';b.prepend(pic)}
+ b.onclick=()=>{all('#'+id+' button').forEach(x=>x.setAttribute('aria-pressed',x===b));handler(i)};$('#'+id).append(b)})
+}
+control('scenes',scenes,scene,i=>{scene=i;draw()});
+control('kinds',['固定','半透明','移动'],kind,i=>{kind=i;draw()});
+control('times',['0.5 秒','2.5 秒','4.5 秒'],time,i=>{time=i;draw()});
+control('modes',['修复热图','输入热图','修复画面'],mode,i=>{mode=i;heat();let t=(mode===1?record.input:record.result).tiles;pick(t.indexOf(Math.min(...t.filter(v=>v!=null))))});
+const canvas=all('canvas'),boxes=all('.frame');
+function crop(c,img,box){let [x,y,w,h]=box;c.width=w;c.height=h;c.getContext('2d').drawImage(img,x,y,w,h,0,0,w,h)}
+function outline(el,[x,y,w,h]){Object.assign(el.style,{left:x/12.8+'%',top:y/7.2+'%',width:w/12.8+'%',height:h/7.2+'%'})}
+function heat(){ $('#heat').src='assets/'+key()+'-'+record.frame + ['-result-heat','-input-heat','-result'][mode]+'.webp';$('#heatlabel').textContent=['修复后 · 背景差异','带字输入 · 背景差异','修复后'][mode];$('#legend').hidden=mode===2;$('#bg').textContent='背景 SSIM　'+record.input.background.toFixed(4)+' → '+record.result.background.toFixed(4);}
+function pick(n){
+ const score=(mode===1?record.input:record.result).tiles[n];if(score==null)return;
+ tile=n;let box=[n%8*160,Math.floor(n/8)*90,160,90];boxes.slice(2).forEach(e=>outline(e,box));
+ crop(canvas[3],$('#ref'),box);crop(canvas[4],mode===1?$('#marked'):$('#fixed'),box);$('#patch').textContent=mode===1?'输入局部':'修复局部';
+ $('#local').textContent='第 '+(Math.floor(n/8)+1)+' 行 · 第 '+(n%8+1)+' 列　局部 SSIM '+score.toFixed(4)
+}
+all('.pick').forEach(el=>{
+ el.onclick=e=>{let r=el.getBoundingClientRect();pick(8*Math.floor((e.clientY-r.top)*8/r.height)+Math.floor((e.clientX-r.left)*8/r.width))};
+ el.onkeydown=e=>{let step={ArrowUp:-8,ArrowDown:8,ArrowLeft:-1,ArrowRight:1}[e.key];if(!step)return;e.preventDefault();let n=tile+step;while(n>=0&&n<64&&record.result.tiles[n]==null)n+=step;pick(n)}
+});
+async function draw(){
+ let turn=++seq;record=data[key()].samples[time];const f=record.frame;
+ const frames=[$('#ref'),$('#marked'),$('#fixed')];let stem='assets/'+key()+'-'+f;
+ frames[0].src='assets/'+key().slice(0,3)+'-'+f+'.webp';frames[1].src=stem+'-input.webp';frames[2].src=stem+'-result.webp';heat();
+ $('#meta').textContent=key()+'　/　'+scenes[scene]+'　·　字标不透明度 '+[100,35,65][kind]+'%　·　第 '+(f+1)+' 帧　·　黄框标出字标位置';
+ $('#mae').textContent='颜色误差　'+record.input.target_mae.toFixed(2)+' → '+record.result.target_mae.toFixed(2);
+
+ let [x,y,w,h]=record.box;let box=[x-14,y-15,w+28,h+30];boxes.slice(0,2).forEach(e=>outline(e,box));
+ try{await Promise.all(frames.map(e=>e.decode()))}catch(e){if(turn===seq)$('#meta').textContent='图片加载失败，请完整解压报告。';return}
+ if(turn!==seq)return;frames.forEach((im,i)=>crop(canvas[i],im,box));
+ let t=(mode===1?record.input:record.result).tiles;pick(t.indexOf(Math.min(...t.filter(v=>v!=null))))
+}
+const vs=all('video'), master=vs[0], player=$('#player');
+function pause(){vs.forEach(v=>v.pause());$('#toggle').textContent='播放'}
+async function play(){try{await Promise.all(vs.map(v=>v.play()));$('#toggle').textContent='暂停'}catch(e){pause();$('#note').textContent='请检查浏览器是否支持 H.264 播放。'}}
+$('#play').onclick=()=>{$('#note').textContent='';vs.forEach((v,i)=>v.src='assets/'+key()+(i?'':'-input')+'.mp4');player.showModal();play()};
+$('#close').onclick=()=>player.close();player.onclose=pause;
+$('#toggle').onclick=()=>{if(master.paused){if(master.ended)vs.forEach(v=>v.currentTime=0);play()}else pause()};
+$('#seek').oninput=e=>vs.forEach(v=>v.currentTime=Number(e.target.value));
+master.ontimeupdate=()=>{$('#seek').value=master.currentTime;$('#clock').textContent=master.currentTime.toFixed(2)+' s';if(!master.paused&&Math.abs(vs[1].currentTime-master.currentTime)>.12)vs[1].currentTime=master.currentTime};master.onended=pause;
+draw()
+</script></body></html>
