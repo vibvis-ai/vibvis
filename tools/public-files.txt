@@ -13,6 +13,9 @@ docs/DECISIONS.md
 docs/DEPENDENCIES.md
 docs/MINI.md
 docs/TASKS.md
+docs/images/background.webp
+docs/images/offline-report.webp
+docs/images/real-mini.webp
 pyproject.toml
 src/vibvis/__init__.py
 src/vibvis/__main__.py

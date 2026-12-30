@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Illustrate both READMEs with the Real Mini street comparison, background heatmap and a reproducible offline CLI report.
+
 - Verify original Real Mini wordmark media and build an interactive local comparison with a mask-guided Telea control. Existing scores and protocols remain unchanged.
 
 - Document direct Python measurements, isolate core imports and verify distribution contents. No score or protocol changes.
