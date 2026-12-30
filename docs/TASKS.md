@@ -1,7 +1,9 @@
 # Roadmap
 
 - [x] v0.1 local inspection, full-frame and masked comparison, standalone HTML and JSON, synthetic case generators and product rubric.
-- [ ] Before public distribution, confirm source ownership and license selection, check package-name availability and verify CI on Linux.
+- [x] Publish the Apache-2.0 source on GitHub and verify anonymous clone, the offline demo and [Linux CI](https://github.com/vibvis-ai/vibvis/actions/runs/52737502937).
+- [x] Add bilingual setup instructions and illustrated examples for regional comparison, the offline report and the background heatmap.
+- [ ] Before any package registry release, recheck the package name and distribution rights.
 - [ ] Improve timing diagnostics with validated event locations, duplicate-frame evidence and confidence for static or variable-rate clips.
 - [ ] Add anonymous review packets and resumable local batches with explicit input roles.
 - [ ] Define optional editor adapters separately from evaluation plugins. Keep any billable operation outside the default offline workflow.

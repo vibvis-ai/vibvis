@@ -1,47 +1,42 @@
-# Vibvis 视频编辑质量评测工具箱
+# Vibvis 视频编辑质量评测
 
-[English](README.md) · [评测协议](docs/BENCHMARK.md) · [开发指南](CONTRIBUTING.md)
+[English](README.md) · [快速上手](#快速上手) · [对比自己的视频](#对比自己的视频) · [Vibvis 实验室 ↗](https://vibvis.ai/lab/watermark-removal)
 
-对比一份参考视频和一份或多份编辑结果，检查缺帧、画面错位、目标区变化、边缘损伤和背景闪烁。所有分析都在本机完成。
+**改了画面的一小块，其他地方也变了吗？** 给 Vibvis 一条参考视频和一条或多条编辑结果，就能检查帧数、画面和时间是否对齐，分别查看目标区、边缘和背景的变化。全程在本机用 CPU 运行，输出交互式 HTML 报告和 JSON 数据。
 
-## Real Mini · 原版 vibvis.ai 字标
+![城市车流实测画面。上方是带字输入和 OpenCV 修复结果，下方放大了同一位置的干净原片、带字画面和修复画面。](docs/images/real-mini.webp)
 
-在游戏草地、人物口播、商品操作、城市车流和林间道路中切换。观察固定、半透明和移动字标，查看修复前后的局部细节、同步视频和背景差异。[数据与报告说明](docs/MINI.md) · [Vibvis 模型库](https://vibvis.ai/)
+**看字标后面的楼体横线。** OpenCV Telea 修复后，字标不明显了，楼体的几条横线也模糊了。在第 2.5 秒，字标笔画内的平均颜色误差从 **108.90 降到 22.66**。还可以[查看同一帧的背景变化](#背景也变了吗)。
 
-原版素材与交互报告是单独的本地候选包，不随源码分发。已有获授权数据集时，按下节准备环境，解压后执行以下命令。
+这组对照给算法提供了字标位置。想看不同模型的实际表现，可以到 [Vibvis 实验室查看 8 个去水印模型在 15 组样例上的视频对比 ↗](https://vibvis.ai/lab/watermark-removal)。
 
-~~~sh
-uv run --offline --locked python -m vibvis.mini runs/Vibvis-Real-Mini-01
-uv run --offline --locked python -m vibvis.showcase runs/Vibvis-Real-Mini-01 runs/my-report
-~~~
+## 快速上手
 
-打开 `runs/my-report/index.html`。对照使用 OpenCV Telea 和已知掩码，仅用于演示。没有原版素材时，可以先运行下面的合成示例。
-
-## 先跑一个例子
-
-准备 Python 3.11、uv 0.9.21 或更新版本，以及带 libx264 的 FFmpeg 6+。将 ffmpeg 和 ffprobe 放到 PATH。在项目目录运行，首次安装依赖可能需要联网。
+准备 Python 3.11、[uv](https://docs.astral.sh/uv/getting-started/installation/) 0.9.21 或更新版本，以及带 libx264 的 [FFmpeg](https://ffmpeg.org/download.html) 6+。将 ffmpeg 和 ffprobe 加入 PATH。首次安装依赖可能需要联网。下面的命令会生成一段带移动 TEST 字样的 5 秒视频，无需另找素材、申请密钥或安装显卡驱动。
 
 ~~~sh
+git clone https://github.com/vibvis-ai/vibvis.git
+cd vibvis
 uv sync --locked
 uv run --offline vibvis dataset runs/sample --cases W05
 uv run --offline vibvis compare runs/sample/W05/reference.mp4 runs/sample/W05/input.mp4 --mask runs/sample/W05/alpha.npz --report runs/sample.html --include-video
 ~~~
 
-打开 **runs/sample.html**。左边是干净参考片，右边是叠加了移动 TEST 字样的合成视频。点击播放、拖动进度条，或切换首帧、中间帧和末帧。第三张差异图把像素差放大 4 倍，方便找出变化。重复执行时请使用新的目录和报告文件名。
+用浏览器打开 **`runs/sample.html`**。点击 **Play** 同步播放两段视频，再选 **Frame 61**。右侧差异图将像素差放大了 4 倍。重复运行时请换用新的目录和报告文件名。
 
-这是保留 TEST 的对照实验。合成材料默认只允许本地评测。工具无需密钥、模型或付费接口。
+![命令行生成的 W05 离线报告。两条视频帧数相同，第 61 帧的差异图显示移动的 TEST 字样。](docs/images/offline-report.webp)
 
-## 换成自己的视频
+背景结构相似度（SSIM）高达 **0.9999**，画面里的 TEST 仍清晰可见。这个分数说明周围场景保留得很好。判断目标有没有改对，还得看目标区域。
+
+## 对比自己的视频
 
 ~~~sh
-uv run --offline vibvis inspect original.mp4 edited.mp4
-uv run --offline vibvis compare original.mp4 a.mp4 b.mp4 --report runs/compare.html
+uv run --offline vibvis inspect original.mp4 edit.mp4
+uv run --offline vibvis compare original.mp4 edit-a.mp4 edit-b.mp4 --report runs/comparison.html
 uv run --offline vibvis compare clean.mp4 restored.mp4 --mask target.png --report runs/regions.html
 ~~~
 
-- **inspect** 检查分辨率、帧率、帧数、时长、像素宽高比、旋转、音轨有无、逐帧时间戳。规格一致时再看画面内容是否对齐。
-- **compare** 默认比较全画面。掩码可以是同尺寸的灰度 PNG、同时间轴的黑白 MP4 或生成器输出的 alpha.npz。白色表示编辑区。报告对目标、边缘、其余背景分别计分。
-- **dataset** 生成 W01–W10 人工测试标识或 R01–R05 商品替换样例。每次选择一组。商品样例附三张目标参考图，商品是否换对仍需人审。
+第一条检查帧数、帧率、时长和时间戳等规格。第二条把两份结果分别与原片做全画面对比。第三条用掩码把画面分成目标区、边缘和背景。掩码可用灰度 PNG、黑白 MP4 或生成的 `alpha.npz`，方向要与参考视频的编码画面一致，白色表示目标区。
 
 ### 如何看结果
 
@@ -60,7 +55,13 @@ uv run --offline vibvis compare clean.mp4 restored.mp4 --mask target.png --repor
 
 报告默认含文件名和抽样画面。启用 **--include-video** 会嵌入完整原文件、音轨和元数据，总计限 50 MiB。分享前自行核实授权。仅使用自有或已获授权的素材，不把干净参考片交给受测编辑工具。
 
-代码采用 [Apache-2.0](LICENSE)。[技术口径](docs/BENCHMARK.md) · [后续计划](docs/TASKS.md)
+## 背景也变了吗？
+
+![同一帧的干净原片和背景差异热图。黄色方框标出差异最大的可选背景格，下方对比原片和修复后道路上的局部细节。](docs/images/background.webp)
+
+回到开头的城市车流画面。第 2.5 秒，修复前后的背景 SSIM 从 **0.9876 降到 0.9825**。热图越亮，表示与干净参考片的差异越大。灰色区域不参与背景计算。黄框标出了可选背景格中相似度最低的一格，局部 SSIM 为 **0.9699**。重新编码也可能造成差异。
+
+这张图来自 [Real Mini S04-W05](docs/MINI.md#readme-images) 的单帧对照。原始视频和完整交互报告不随源码分发。如果已有获授权的数据集，可按 [Real Mini 操作说明](docs/MINI.md) 复现使用已知掩码的 OpenCV 对照。
 
 ## 已知 TEST 字样的局部残留测量（实验）
 
@@ -79,3 +80,9 @@ uv run --offline vibvis residue runs/sample/W05/reference.mp4 runs/sample/W05/in
 ## 在自己的 Python 项目里使用
 
 已解码的视频可直接调用 [三区测量接口](docs/ARCHITECTURE.md#python-measurements)。只需依次提供参考帧、输出帧和目标掩码。调用方需先检查时间戳与规格。结果包含各区指标、对齐证据和缺失原因，不能单凭这些指标判断任务是否成功。
+
+## 项目资料
+
+[评测协议](docs/BENCHMARK.md) · [开发指南](CONTRIBUTING.md) · [技术架构](docs/ARCHITECTURE.md) · [后续计划](docs/TASKS.md) · [依赖说明](docs/DEPENDENCIES.md)
+
+代码采用 [Apache-2.0](LICENSE) 许可。

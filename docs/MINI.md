@@ -34,3 +34,11 @@ Indices 12, 60 and 108 correspond to 0.5, 2.5 and 4.5 seconds. Target MAE is the
 ## 数据范围
 
 每组包含一条干净参考片、三条人工带字片及对应的逐帧掩码。打包过程保留原始字标位置和轨迹。打开交互报告后先选场景、字标和时刻，点击背景图或用方向键移动选区。同步视频用于观察，精确读数以抽帧位置为准。原始素材、字标和生成的对照视频按单独授权管理。
+
+## README images
+
+The street comparison and heatmap show S04-W05 at 2.5 s (zero-based frame 60). The screenshots use the Real Mini viewer with English labels and a compact layout for GitHub. The target MAE and background SSIM are single-frame readings against the clean reference. The selected tile is the lowest-scoring eligible background cell. The standalone report, full videos and masks are separate from the screenshots.
+
+Footage by Ranch9613, *Hyperlapse Frisco main St and Coleman Blvd - July 2026*, Wikimedia Commons, [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Vibvis added its own test wordmark, applied mask-guided OpenCV Telea and rendered the comparison. The Vibvis brand identifies the project. The code license does not grant trademark rights.
+
+The CLI screenshot uses the generated W05 TEST fixture. Run the [quick start](../README.md#quick-start) and select Frame 61. Its table summarizes the clip. The three images below the table show only the selected frame.
